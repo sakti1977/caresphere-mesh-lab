@@ -1,0 +1,35 @@
+{
+  "data_product": "bed-occupancy-events",
+  "version": "1.0.0",
+  "domain": "Bed Management",
+  "description": "One record per completed bed occupancy event, from physical occupation to the moment the patient vacated the bed.",
+  "owner": {
+    "accountable": "Bed Management Data Product Owner",
+    "team": "Hospital Operations Team",
+    "support_channel": "#bed-management-data"
+  },
+  "grain": "one record per completed bed occupancy event",
+  "primary_key": ["occupancy_event_id"],
+  "schema": [
+    {"name": "occupancy_event_id", "type": "string", "required": true, "meaning": "Identifier of the occupancy event (source: BedOccupancy.OccupancyID)"},
+    {"name": "bed_id", "type": "string", "required": true, "meaning": "Physical bed identifier"},
+    {"name": "enterprise_patient_id", "type": "string", "required": true, "meaning": "Enterprise patient identity resolved through the EMPI"},
+    {"name": "department", "type": "string", "required": true, "allowed": ["Cardiology", "Orthopaedics", "Neurology", "General Medicine"], "meaning": "Department the bed belongs to"},
+    {"name": "occupied_from", "type": "datetime", "required": true, "meaning": "Time the patient physically occupied the bed"},
+    {"name": "vacated_at", "type": "datetime", "required": true, "meaning": "Time the patient physically vacated the bed"}
+  ],
+  "temporal_rules": [
+    {"left": "vacated_at", "op": ">", "right": "occupied_from"}
+  ],
+  "freshness_slo": {
+    "target_minutes": 5,
+    "measurement": "age of newest event relative to the operational source"
+  },
+  "security": {
+    "classification": "restricted_health_data",
+    "access": "authorized_consumers_only"
+  },
+  "compatibility": {
+    "breaking_changes": "require a new major version and advance consumer notification"
+  }
+}

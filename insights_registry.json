@@ -1,0 +1,48 @@
+{
+  "registry_version": "1.0.0",
+  "owned_by": "Governance Enablement Team",
+  "insights": [
+    {
+      "insight_id": "INS-001",
+      "question": "Does laboratory turnaround time correlate with length of stay?",
+      "question_type": "correlation",
+      "requested_by": "CEO Question C",
+      "analyst": "Priya",
+      "products_consumed": ["bed-occupancy-events", "lab-results-events"],
+      "answer": "Yes - average stay is 3.1 days longer when lab turnaround exceeds 24h",
+      "status": "verified",
+      "verified_how": "Checked against the Q1 discharge cohort after the lab product's post-replay republish (250 records, quarantine cleared)",
+      "false_insight": false
+    },
+    {
+      "insight_id": "INS-002",
+      "question": "Which departments drive avoidable readmissions within 30 days of discharge?",
+      "question_type": "attribution",
+      "requested_by": "CEO Question A",
+      "analyst": "Priya",
+      "products_consumed": ["clinical-discharge-events", "lab-results-events"],
+      "answer": "First draft: Cardiology readmission rate 18%, highest in the network",
+      "status": "corrected",
+      "false_insight": true,
+      "error_type": "false_positive",
+      "root_cause_category": "incomplete_product_due_to_quarantine",
+      "root_cause": "lab-results-events v1.0.0 (247-record publish) had 3 quarantined records inside the analysis window; the exclusion skewed the department-level correlation",
+      "detected_via": "manifest quarantine disclosure (count=3) flagged during insight review",
+      "time_to_resolve_hours": 38,
+      "resolution": "vendor correction at source + platform replay; product republished with 250 records; analysis rerun and corrected",
+      "prevention": "council rule proposal: insights built on products with quarantine count > 0 must carry a quarantine-impact note until replay completes"
+    },
+    {
+      "insight_id": "INS-003",
+      "question": "Which procedures generate the highest revenue but the lowest margin?",
+      "question_type": "financial",
+      "requested_by": "CEO Question B",
+      "analyst": "Priya",
+      "products_consumed": [],
+      "missing_product": "billing-procedures-events (Billing domain has not published a data product yet)",
+      "answer": null,
+      "status": "blocked",
+      "false_insight": false
+    }
+  ]
+}

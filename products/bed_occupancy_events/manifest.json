@@ -1,0 +1,26 @@
+{
+  "data_product": "bed-occupancy-events",
+  "version": "1.0.0",
+  "domain": "Bed Management",
+  "generated_at": "2026-12-23T16:39:30",
+  "grain": "one record per completed bed occupancy event",
+  "row_count": 300,
+  "source_watermark": "2026-04-02T10:00:00",
+  "quality_gate": {
+    "all_passed": true,
+    "checks_run": 5
+  },
+  "quarantine": {
+    "count": 0,
+    "percent": 0.0
+  },
+  "freshness_slo": {
+    "target_minutes": 5,
+    "measurement": "age of newest event relative to the operational source"
+  },
+  "owner": {
+    "accountable": "Bed Management Data Product Owner",
+    "team": "Hospital Operations Team",
+    "support_channel": "#bed-management-data"
+  }
+}

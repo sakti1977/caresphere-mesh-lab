@@ -1,0 +1,62 @@
+{
+  "data_product": "clinical-discharge-events",
+  "version": "1.0.0",
+  "domain": "Clinical",
+  "description": "One record per inpatient discharge event, representing the moment a patient was medically cleared for discharge.",
+  "owner": {
+    "accountable": "Clinical Domain Data Product Owner",
+    "team": "Clinical Product Team",
+    "support_channel": "#clinical-data"
+  },
+  "grain": "one record per inpatient discharge event",
+  "schema": [
+    {
+      "name": "encounter_id",
+      "type": "string",
+      "required": true,
+      "meaning": "Identifier of the inpatient encounter (source: Admissions.AdmissionID)"
+    },
+    {
+      "name": "enterprise_patient_id",
+      "type": "string",
+      "required": true,
+      "meaning": "Enterprise patient identity resolved through the EMPI"
+    },
+    {
+      "name": "department",
+      "type": "string",
+      "required": true,
+      "allowed": ["Cardiology", "Orthopaedics", "Neurology", "General Medicine"],
+      "meaning": "Clinical department of the encounter"
+    },
+    {
+      "name": "admitted_at",
+      "type": "datetime",
+      "required": true,
+      "meaning": "Timestamp of admission"
+    },
+    {
+      "name": "clinical_discharge_at",
+      "type": "datetime",
+      "required": true,
+      "meaning": "Timestamp at which an authorized clinician medically cleared the patient for discharge"
+    }
+  ],
+  "quality_slo": {
+    "uniqueness": "encounter_id unique within the product (one event per encounter)",
+    "completeness": "no nulls in required fields",
+    "temporal_integrity": "clinical_discharge_at > admitted_at for every record",
+    "validity": "department within allowed values; enterprise_patient_id matches EMPI format"
+  },
+  "freshness_slo": {
+    "target_minutes": 15,
+    "measurement": "age of newest event relative to the operational source"
+  },
+  "security": {
+    "classification": "restricted_health_data",
+    "access": "authorized_consumers_only"
+  },
+  "compatibility": {
+    "breaking_changes": "require a new major version and advance consumer notification"
+  }
+}

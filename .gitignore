@@ -1,0 +1,11 @@
+# Generated artifacts - run the scripts to regenerate
+operational.sqlite
+catalog.json
+products/*/data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Personal learning journal (not part of the code sample)
+book/

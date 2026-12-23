@@ -1,0 +1,16 @@
+{
+  "source": {
+    "table": "BedOccupancy",
+    "where": "VacatedAt IS NOT NULL",
+    "order_by": "OccupiedFrom"
+  },
+  "watermark": {"column": "LastModified"},
+  "mapping": {
+    "occupancy_event_id": "OccupancyID",
+    "bed_id": "BedID",
+    "enterprise_patient_id": "PatientID",
+    "department": "Department",
+    "occupied_from": "OccupiedFrom",
+    "vacated_at": "VacatedAt"
+  }
+}

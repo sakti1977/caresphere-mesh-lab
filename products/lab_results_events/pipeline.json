@@ -1,0 +1,15 @@
+{
+  "source": {
+    "table": "LabResults",
+    "where": "ResultedAt IS NOT NULL",
+    "order_by": "OrderedAt"
+  },
+  "watermark": {"column": "LastModified"},
+  "mapping": {
+    "order_id": "OrderID",
+    "enterprise_patient_id": "PatientID",
+    "department": "Department",
+    "ordered_at": "OrderedAt",
+    "resulted_at": "ResultedAt"
+  }
+}

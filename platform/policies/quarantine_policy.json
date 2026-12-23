@@ -1,0 +1,14 @@
+{
+  "policy": "quarantine-on-record-level-failures",
+  "version": "1.0.0",
+  "decided_by": "CareSphere Federated Governance Council",
+  "enforced_by": "self-serve data platform (computational, not by memos)",
+  "rules": {
+    "quarantineable_checks": ["completeness", "validity", "temporal_integrity"],
+    "structural_checks_never_quarantined": ["contract_conformance", "uniqueness"],
+    "max_quarantine_percent": 5.0,
+    "quarantine_retention": "until source correction and replay",
+    "manifest_must_disclose": true,
+    "alert_on_quarantine": true
+  }
+}

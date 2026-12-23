@@ -1,0 +1,26 @@
+{
+  "data_product": "lab-results-events",
+  "version": "1.0.0",
+  "domain": "Laboratory",
+  "generated_at": "2026-12-23T16:39:31",
+  "grain": "one record per resulted laboratory order",
+  "row_count": 250,
+  "source_watermark": "2026-03-30T22:00:00",
+  "quality_gate": {
+    "all_passed": true,
+    "checks_run": 5
+  },
+  "quarantine": {
+    "count": 0,
+    "percent": 0.0
+  },
+  "freshness_slo": {
+    "target_minutes": 30,
+    "measurement": "age of newest event relative to the operational source"
+  },
+  "owner": {
+    "accountable": "Laboratory Data Product Owner",
+    "team": "Laboratory Team",
+    "support_channel": "#lab-data"
+  }
+}

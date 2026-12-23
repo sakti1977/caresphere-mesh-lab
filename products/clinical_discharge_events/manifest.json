@@ -1,0 +1,26 @@
+{
+  "data_product": "clinical-discharge-events",
+  "version": "1.0.0",
+  "domain": "Clinical",
+  "generated_at": "2026-12-23T16:39:29",
+  "grain": "one record per inpatient discharge event",
+  "row_count": 137,
+  "source_watermark": "2026-04-11T04:00:00",
+  "quality_gate": {
+    "all_passed": true,
+    "checks_run": 6
+  },
+  "freshness_slo": {
+    "target_minutes": 15,
+    "measurement": "age of newest event relative to the operational source"
+  },
+  "owner": {
+    "accountable": "Clinical Domain Data Product Owner",
+    "team": "Clinical Product Team",
+    "support_channel": "#clinical-data"
+  },
+  "security": {
+    "classification": "restricted_health_data",
+    "access": "authorized_consumers_only"
+  }
+}

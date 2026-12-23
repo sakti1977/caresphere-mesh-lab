@@ -1,0 +1,34 @@
+{
+  "data_product": "lab-results-events",
+  "version": "1.0.0",
+  "domain": "Laboratory",
+  "description": "One record per resulted laboratory order.",
+  "owner": {
+    "accountable": "Laboratory Data Product Owner",
+    "team": "Laboratory Team",
+    "support_channel": "#lab-data"
+  },
+  "grain": "one record per resulted laboratory order",
+  "primary_key": ["order_id"],
+  "schema": [
+    {"name": "order_id", "type": "string", "required": true, "meaning": "Laboratory order identifier (source: LabResults.OrderID)"},
+    {"name": "enterprise_patient_id", "type": "string", "required": true, "meaning": "Enterprise patient identity resolved through the EMPI"},
+    {"name": "department", "type": "string", "required": true, "allowed": ["Cardiology", "Orthopaedics", "Neurology", "General Medicine"], "meaning": "Ordering department"},
+    {"name": "ordered_at", "type": "datetime", "required": true, "meaning": "Time the order was placed"},
+    {"name": "resulted_at", "type": "datetime", "required": true, "meaning": "Time the result was recorded"}
+  ],
+  "temporal_rules": [
+    {"left": "resulted_at", "op": ">", "right": "ordered_at"}
+  ],
+  "freshness_slo": {
+    "target_minutes": 30,
+    "measurement": "age of newest event relative to the operational source"
+  },
+  "security": {
+    "classification": "restricted_health_data",
+    "access": "authorized_consumers_only"
+  },
+  "compatibility": {
+    "breaking_changes": "require a new major version and advance consumer notification"
+  }
+}
