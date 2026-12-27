@@ -20,7 +20,7 @@ import sqlite3
 import sys
 from datetime import datetime, timedelta
 
-BASE = r"C:\Users\sakti\caresphere-lab"
+BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "operational.sqlite")
 PDIR = os.path.join(BASE, "products", "clinical_discharge_events")
 DATA_DIR = os.path.join(PDIR, "data")

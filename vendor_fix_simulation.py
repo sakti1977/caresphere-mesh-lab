@@ -4,10 +4,11 @@ platform's quarantine log - the 'recover' half of detect-and-recover.
 In production this would be a vendor ticket, an upstream correction,
 and a replay of the affected window. The lab compresses it to seconds.
 """
+import os
 import sqlite3
 from datetime import datetime, timedelta
 
-DB = r"C:\Users\sakti\caresphere-lab\operational.sqlite"
+DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "operational.sqlite")
 
 conn = sqlite3.connect(DB)
 bad = conn.execute(

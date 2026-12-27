@@ -26,7 +26,7 @@ import sqlite3
 import sys
 from datetime import datetime
 
-BASE = r"C:\Users\sakti\caresphere-lab"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(BASE, "operational.sqlite")
 CATALOG_PATH = os.path.join(BASE, "catalog.json")
 POLICY_PATH = os.path.join(BASE, "platform", "policies", "quarantine_policy.json")

@@ -14,7 +14,7 @@ import json
 import os
 from collections import Counter
 
-BASE = r"C:\Users\sakti\caresphere-lab"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(BASE, "insights_registry.json")
 
 with open(REGISTRY) as f:
@@ -35,6 +35,7 @@ mttr = (sum(i["time_to_resolve_hours"] for i in false_insights) / len(false_insi
 print("=" * 78)
 print("MESH INSIGHT DASHBOARD - outcome metrics for the board")
 print(f"registry: v{reg['registry_version']} | owned by: {reg['owned_by']}")
+print(f"NOTE: {reg['data_note']}")
 print("=" * 78)
 
 print("\nQUESTIONS ASKED (by type)")

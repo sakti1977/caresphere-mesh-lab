@@ -12,7 +12,7 @@ import random
 import sqlite3
 from datetime import datetime, timedelta
 
-BASE = r"C:\Users\sakti\caresphere-lab"
+BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "operational.sqlite")
 
 conn = sqlite3.connect(DB)

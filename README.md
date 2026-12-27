@@ -73,6 +73,11 @@ Python 3.10+, standard library only. No installs.
 
 ## Honest scope
 
+The entries in `insights_registry.json` are **illustrative samples written by
+hand**. Their answers, "verified" statuses and resolution times are not computed
+from the lab data; the dashboard only summarizes the registry. The publish,
+quarantine and replay results are produced by running the code.
+
 This is an educational simulation of the *concepts*: it deliberately uses a
 single SQLite database, the filesystem, and CSVs instead of real storage,
 compute, orchestration, CDC, or catalog technology. For production

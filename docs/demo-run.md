@@ -68,6 +68,9 @@ lab-results-events:   freshness SLO 30 min, quarantine: none
 
 ### 4. Outcome layer — the board slide
 
+The registry entries behind this dashboard are illustrative samples written by
+hand, not results computed from the lab data. Output below is condensed.
+
 ```
 MESH INSIGHT DASHBOARD - outcome metrics for the board
 ANSWERS PRODUCED: 2 of 3 questions
