@@ -11,6 +11,12 @@ It is not a production framework and not tied to any vendor stack. It is a
 teaching model: small enough to read end-to-end in an afternoon, complete
 enough to demonstrate the real mechanics.
 
+## Read the story
+
+[My data platform could refuse bad data. It could not refuse a bad conclusion.](https://medium.com/@sakti.bagchi/my-data-platform-could-refuse-bad-data-it-could-not-refuse-a-bad-conclusion-72afa6a37333)
+tells how this lab was built, and why the hand-written "verified" insight in it
+could not be supported by the lab's own data.
+
 ## What it demonstrates
 
 | Data Mesh principle | Where it lives in this lab |
